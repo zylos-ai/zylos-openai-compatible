@@ -1,4 +1,6 @@
 import http from 'node:http';
+import { validateConfig } from './lib/config.js';
+export { validateConfig } from './lib/config.js';
 
 const formats = new Map([
   ['audio/wav', 'wav'], ['audio/ogg', 'ogg'], ['audio/webm', 'webm'],
@@ -15,17 +17,6 @@ class ProviderError extends Error {
 }
 
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-export function validateConfig(config) {
-  const url = new URL(config.base_url);
-  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) {
-    throw new Error('base_url must be an HTTP(S) API base URL');
-  }
-  if (typeof config.model !== 'string' || !config.model || typeof config.tts_model !== 'string' || !config.tts_model ||
-      typeof config.voice !== 'string' || !config.voice || (config.api_key !== undefined && typeof config.api_key !== 'string')) {
-    throw new Error('Configure model, tts_model, voice and optional api_key');
-  }
-  return { ...config, base_url: url.href.replace(/\/+$/, '') };
-}
 
 async function readBody(req, limit) {
   const chunks = [];

@@ -1,6 +1,6 @@
 ---
 name: openai-compatible
-version: 0.1.0
+version: 0.1.1
 description: >
   Batch speech provider for OpenAI-compatible audio endpoints. Use when
   configuring or troubleshooting speech transcription and synthesis through Zylos.
@@ -19,6 +19,8 @@ lifecycle:
   hooks:
     configure: hooks/configure.js
     post-install: hooks/post-install.js
+    pre-upgrade: hooks/pre-upgrade.js
+    post-upgrade: hooks/post-upgrade.js
   preserve:
     - config.json
 upgrade:
