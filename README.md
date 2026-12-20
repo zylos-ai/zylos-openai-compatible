@@ -7,8 +7,8 @@ endpoints. The backend must support the provider's declared audio formats.
 ## Configuration
 
 Install the component with `zylos add openai-compatible`. Provide the API base
-URL, default transcription model, synthesis model and voice. Supply an API key
-only if the backend requires authentication.
+URL, default transcription model, synthesis model and voice. Enter the upstream API key at the installation prompt. Leave it blank
+if the backend does not require authentication.
 
 | Field | Purpose |
 |---|---|

@@ -1,4 +1,4 @@
-# AGENTS.md — zylos-{{COMPONENT_NAME}} engineering conventions
+# AGENTS.md — zylos-openai-compatible engineering conventions
 
 This file binds every agent (Claude, Codex, or any other) that develops,
 reviews, or releases in this repository. CLAUDE.md points here. Extend it
@@ -10,7 +10,7 @@ Release Process section below.
 - **ESM only** — `import`/`export`, never `require()`. `"type": "module"` in package.json
 - **Node.js 20+** — Minimum runtime version
 - **Conventional commits** — `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`
-- **All config in `~/zylos/components/{{COMPONENT_NAME}}/config.json`** — never committed; code is disposable, data is permanent
+- **All config in `~/zylos/components/openai-compatible/config.json`** — never committed; code is disposable, data is permanent
 - **Paths from `ZYLOS_DIR`** — build every Zylos path from `process.env.ZYLOS_DIR` (fallback `~/zylos`), never from `HOME` alone: in the component sandbox `ZYLOS_DIR` is `/zylos` and `HOME` is an empty directory. See [Running in the Component Sandbox](https://github.com/zylos-ai/zylos-component-template/blob/main/references/sandbox.md)
 - **English for code** — Comments, commit messages, PR descriptions, documentation
 

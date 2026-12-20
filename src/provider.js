@@ -80,7 +80,7 @@ async function transcribe(req, res, url, config, signal) {
   catch { throw new ProviderError('invalid_request'); }
   const multipart = new FormData();
   for (const [name, value] of Object.entries(extra)) {
-    if (!['file', 'model', 'language', 'response_format'].includes(name) && ['string', 'boolean', 'number'].includes(typeof value)) {
+    if (!['file', 'model', 'language', 'response_format', 'stream'].includes(name) && ['string', 'boolean', 'number'].includes(typeof value)) {
       multipart.append(name, String(value));
     }
   }

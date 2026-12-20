@@ -92,3 +92,31 @@ test('provider errors map upstream auth, quota and rate limits to protocol error
   assert.equal(invalid.status, 415);
   assert.equal(f.calls.length, before);
 });
+
+
+test('provider options cannot override protocol-controlled request fields', async t => {
+  const f = await fixture(t);
+  const sttOptions = { file: 'override', model: 'override', language: 'override', response_format: 'text', stream: true };
+  const response = await f.request('/stt/transcribe?language=zh&provider_options=' + encodeURIComponent(JSON.stringify(sttOptions)), {
+    method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: 'fixture audio',
+  });
+  assert.equal(response.status, 200);
+  const call = f.calls[0];
+  const form = await new Response(call.data, { headers: { 'Content-Type': call.headers['content-type'] } }).formData();
+  assert.equal(await form.get('file').text(), 'fixture audio');
+  assert.equal(form.get('model'), 'speech-model');
+  assert.equal(form.get('language'), 'zh');
+  assert.equal(form.get('response_format'), 'json');
+  assert.equal(form.has('stream'), false);
+
+  const tts = await f.request('/tts/synthesize', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: 'hello', provider_options: {
+      model: 'override', input: 'override', voice: 'override', response_format: 'mp3', stream: true,
+    } }),
+  });
+  assert.equal(tts.status, 200);
+  assert.deepEqual(JSON.parse(f.calls[1].data), {
+    model: 'synthesis-model', input: 'hello', voice: 'voice-a', response_format: 'wav', speed: 1,
+  });
+});

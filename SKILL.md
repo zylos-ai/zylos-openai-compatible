@@ -34,9 +34,8 @@ config:
       description: Default speech synthesis model
     - name: OPENAI_COMPATIBLE_VOICE
       description: Default voice
-  optional:
     - name: OPENAI_COMPATIBLE_API_KEY
-      description: Upstream API key if required
+      description: Upstream API key (leave blank if authentication is not required)
       sensitive: true
 dependencies: []
 ---
@@ -46,3 +45,11 @@ dependencies: []
 Use `zylos provider list` to inspect the registered speech capabilities.
 Use `zylos provider default stt openai-compatible` or
 `zylos provider default tts openai-compatible` to select it.
+
+To change configuration, pass a JSON object through stdin to the component's
+`hooks/configure.js` using the keys in `config.required`. Restart the service
+with `pm2 restart zylos-openai-compatible` after applying the configuration.
+
+For `provider_auth_failed`, check the upstream API key. For
+`provider_unreachable`, check whether the provider service is running and
+reachable. Use `zylos provider list` to inspect registration and runtime status.
