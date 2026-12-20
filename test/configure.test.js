@@ -34,7 +34,7 @@ test('configure stores private credentials, preserves omitted keys and rejects i
   assert.equal(initial.status, 0, initial.stderr);
   assert.equal(fs.statSync(configFile).mode & 0o777, 0o600);
   assert.deepEqual(JSON.parse(fs.readFileSync(configFile, 'utf8')), {
-    base_url: values.OPENAI_COMPATIBLE_BASE_URL, model: values.OPENAI_COMPATIBLE_MODEL,
+    enabled: true, base_url: values.OPENAI_COMPATIBLE_BASE_URL, model: values.OPENAI_COMPATIBLE_MODEL,
     tts_model: values.OPENAI_COMPATIBLE_TTS_MODEL, voice: values.OPENAI_COMPATIBLE_VOICE,
     api_key: 'fixture-key',
   });

@@ -1,6 +1,6 @@
 {
   "name": "zylos-openai-compatible",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Batch speech provider for OpenAI-compatible audio APIs",
   "type": "module",
   "main": "src/index.js",
