@@ -1,6 +1,8 @@
-// Run in an isolated test environment as a dedicated system user.
-// Covers provider API conversion and credential boundary. Only loopback HTTP
-// fixtures are started. Run when provider routing, request or error formats change.
+// Run under a dedicated test user with temporary HOME, ZYLOS_DIR, a short
+// TMPDIR and TZ=Asia/Singapore. Uses only loopback HTTP fixtures, with no
+// environment-dependent configuration or file writes. Covers provider API
+// conversion and credential boundaries. Run when provider routing, request
+// or error formats change. Skip for unrelated changes.
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import test from 'node:test';

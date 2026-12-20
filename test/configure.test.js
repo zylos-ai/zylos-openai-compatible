@@ -1,5 +1,7 @@
-// Run under an isolated test user. A temporary ZYLOS_DIR contains all
-// configuration writes. Covers the configure hook's private storage contract.
+// Run under a dedicated test user with temporary HOME, ZYLOS_DIR, a short
+// TMPDIR and TZ=Asia/Singapore. All configuration writes stay in the fixture.
+// Covers the configure hook's private storage contract. Run when configuration
+// collection, validation or persistence changes. Skip for unrelated changes.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
